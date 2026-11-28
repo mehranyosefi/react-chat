@@ -27,7 +27,8 @@ function ChatRoom() {
   const [contact, setContact] = useState<User>();
   const [conversation, setConversation] = useState<Conversation>();
   const currentUserId = useAppSelector((state) => state?.user?.id);
-  const { joinToConversation, leaveConversation, getConversations, createConversation } = useConversations();
+  const { joinToConversation, leaveConversation, getConversations, createConversation } =
+    useConversations();
   const isSocketConnected = useAppSelector((state) => state.socket.connected);
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
@@ -259,7 +260,7 @@ function ChatRoom() {
       if (!conversation?._id) {
         // const { data } = await createConversation(contactId!);
         //TODO return main info of contact in create conversation's response
-        const res = await createConversation(contactId!)
+        const res = await createConversation(contactId!);
         setConversation(res);
         cId = res._id;
         //Jonin to conversation with ws
@@ -324,7 +325,7 @@ function ChatRoom() {
       {/* Top Bar */}
       <div className="flex items-center gap-x-2">
         <BaseButton
-          className="md:hidden size-10 flex items-center justify-center text-gray-300 transition-colors duration-300 hover:bg-gray-600/40"
+          className="md:hidden size-10 flex items-center justify-center text-muted transition-colors duration-300 hover:bg-surface-secondary"
           paddingX="0"
           paddingY="0"
           variant="none"
@@ -335,19 +336,19 @@ function ChatRoom() {
             <use href="/img/icons.svg#arrow-back"></use>
           </svg>
         </BaseButton>
-        <div className="flex items-center justify-between grow px-5 py-2 rounded-4xl bg-gray-800 text-white">
+        <div className="flex items-center justify-between grow px-5 py-2 rounded-4xl bg-surface text-text">
           <div className="flex gap-x-4 items-center">
-            <div className="size-12 rounded-full bg-gray-600 flex items-center justify-center font-bold">
+            <div className="size-12 rounded-full bg-surface-secondary flex items-center justify-center font-bold">
               {contact?.name?.[0] ?? "U"}
             </div>
             <div className="flex flex-col gap-y-1">
               <span className="font-semibold">{contact?.name ?? "Loading..."}</span>
-              <span className="text-xs text-gray-400">Online</span>
+              <span className="text-xs text-muted">Online</span>
             </div>
           </div>
 
           <div className="flex gap-x-4">
-            <svg className="size-7 text-gray-300 hover:text-white transition-all duration-300 cursor-pointer">
+            <svg className="size-7 text-muted hover:text-text transition-all duration-300 cursor-pointer">
               <use href="/img/icons.svg#search-rounded"></use>
             </svg>
           </div>
@@ -363,17 +364,17 @@ function ChatRoom() {
           <div className="mt-auto" />
 
           {isMessagesLoading && messages.length === 0 && (
-            <div className="text-center text-gray-400 py-4">Loading messages...</div>
+            <div className="text-center text-muted py-4">Loading messages...</div>
           )}
 
           {olderMessagesStatus === "loading" && (
-            <div className="text-center text-gray-400 py-2">Loading older messages...</div>
+            <div className="text-center text-muted py-2">Loading older messages...</div>
           )}
 
           {messagesError && <div className="text-center text-red-500 py-2">{messagesError}</div>}
 
           {!isMessagesLoading && messages.length === 0 && (
-            <div className="text-center text-gray-400 m-auto">
+            <div className="text-center text-muted m-auto">
               No messages yet. Send a message to start!
             </div>
           )}
@@ -391,12 +392,12 @@ function ChatRoom() {
                 onContextMenu={(e) => isDesktop && openMenu(e, message)}
                 className={` relative max-w-[75%] px-4 py-2 rounded-2xl cursor-pointer ${
                   isMe
-                    ? "self-end bg-blue-600 text-white rounded-br-none"
-                    : "self-start bg-gray-700 text-white rounded-bl-none"
+                    ? "self-end bg-message-outgoing text-text rounded-br-none"
+                    : "self-start bg-message-incoming text-text rounded-bl-none"
                 } ${message.pending ? "opacity-60" : "opacity-100"}`}
               >
                 <p className="text-sm">{message.content}</p>
-                <span className="text-[10px] text-gray-300 block text-right mt-1">
+                <span className="text-[10px] text-muted block text-right mt-1">
                   {isEdited && "edited "}
                   {message.createdAt
                     ? new Date(message.createdAt).toLocaleTimeString([], {
@@ -414,7 +415,7 @@ function ChatRoom() {
         {showScrollBottomButton && (
           <button
             onClick={() => scrollToBottom("smooth")}
-            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-purple-600 hover:bg-purple-500 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-75 cursor-pointer"
+            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-primary hover:brightness-95 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-75 cursor-pointer"
             title="Scroll to bottom"
           >
             <svg className="size-5 -rotate-90">
@@ -426,10 +427,10 @@ function ChatRoom() {
         {/* Input Field */}
         <div className="mx-auto w-full pb-4">
           {editingMessage && (
-            <div className=" flex items-center justify-between px-4 py-2 mb-1 text-sm text-gray-300 bg-gray-800 rounded-2xl">
+            <div className=" flex items-center justify-between px-4 py-2 mb-1 text-sm text-text bg-surface rounded-2xl">
               <span className="truncate">Editing message</span>
               <BaseButton
-                className="size-7 shrink-0 flex items-center justify-center text-gray-400 hover:text-white bg-gray-600/40"
+                className="size-7 shrink-0 flex items-center justify-center text-muted hover:text-text bg-surface-secondary"
                 variant="none"
                 rounded="rounded-full"
                 paddingX="0"

@@ -7,19 +7,20 @@
       @apply w-[.3rem];
     }
     &::-webkit-scrollbar-track {
-      @apply bg-gray-500 rounded-xl invisible;
+      @apply bg-border rounded-xl invisible;
     }
 
     &::-webkit-scrollbar-thumb {
       @apply rounded-xl transition-all bg-transparent duration-500;
     }
     box-sizing: border-box;
-    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
-      "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+    font-family:
+      "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana,
+      sans-serif;
 
     &:hover {
       &::-webkit-scrollbar-thumb {
-        @apply bg-gray-700;
+        @apply bg-muted;
       }
     }
   }
@@ -28,7 +29,7 @@
   }
   body {
     background-image: url("/—Pngtree—3d rendered envelopes featuring chat_7228140.jpg");
-    @apply bg-no-repeat h-screen bg-cover text-white overflow-hidden;
+    @apply bg-background bg-no-repeat h-screen bg-cover text-text overflow-hidden;
   }
   #portals {
     @apply absolute w-full h-0 inset-0;
@@ -36,22 +37,20 @@
 }
 @layer components {
   .btn__action {
-    @apply bg-gray-900/80 size-14 
-    rounded-full cursor-pointer text-purple-400 hover:text-white hover:bg-purple-500 transition-colors duration-300
-     disabled:opacity-70 disabled:hover:bg-gray-900/80 disabled:text-purple-500 disabled:cursor-auto;
+    @apply bg-surface-secondary size-14 rounded-full cursor-pointer text-primary hover:text-text hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-surface-secondary disabled:text-muted disabled:cursor-auto;
   }
   .btn__outline {
-    @apply bg-transparent outline outline-gray-400 hover:!bg-purple-500;
+    @apply bg-transparent outline outline-border hover:!bg-primary hover:text-white;
   }
   .transition-fade {
     animation: fade 0.2s;
     animation-fill-mode: both;
   }
-  .animation-slide-left{
-    animation: slide-left 0.2s ease-out
+  .animation-slide-left {
+    animation: slide-left 0.2s ease-out;
   }
-  .animation-slide-right{
-    animation: slide-right 0.2s ease-out
+  .animation-slide-right {
+    animation: slide-right 0.2s ease-out;
   }
   .text-input-model__input {
     @apply grow px-2;
@@ -90,19 +89,19 @@
 }
 
 @keyframes slide-left {
-  from{
+  from {
     transform: translateX(100%);
   }
-  to{
+  to {
     transform: translateX(0);
   }
 }
 
 @keyframes slide-right {
-  from{
+  from {
     transform: translateX(-100%);
   }
-  to{
+  to {
     transform: translateX(0);
   }
 }

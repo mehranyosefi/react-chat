@@ -44,7 +44,7 @@ function TextInputModel(props: {
   return (
     <div className="text-input-model flex items-center gap-x-2 mb-7">
       <div
-        className={`rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-gray-800 ${classes}`}
+        className={`rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-surface ${classes}`}
       >
         <div ref={emojiPickerRef} className="relative">
           <BaseButton
@@ -52,7 +52,7 @@ function TextInputModel(props: {
             aria-label="Open emoji picker"
             aria-expanded={emojiPickerOpen}
             emitOnClick={() => setEmojiPickerOpen((open) => !open)}
-            className={`text-gray-300 hover:text-purple-500 size-6 ${emojiPickerOpen ? "text-purple-500!" : ""}`}
+            className={`text-muted hover:text-primary size-6 ${emojiPickerOpen ? "text-primary!" : ""}`}
             paddingX="px-0"
             paddingY="py-0"
           >
@@ -79,7 +79,7 @@ function TextInputModel(props: {
           updateModel={(val: string) => updateModel(val)}
           className="text-input-model__input"
         />
-        <svg className="size-6 cursor-pointer text-gray-300 hover:text-purple-500 transition duration-300">
+        <svg className="size-6 cursor-pointer text-muted hover:text-primary transition duration-300">
           <use className="size-6" href="/img/icons.svg#attachment-light"></use>
         </svg>
       </div>
@@ -87,8 +87,7 @@ function TextInputModel(props: {
         disabled={model ? false : true}
         emitOnClick={sendMessage}
         type="button"
-        className="size-14 bg-gray-900/80 text-purple-400 hover:text-white hover:bg-purple-500 transition-colors duration-300
-     disabled:opacity-70 disabled:hover:bg-gray-900/80 disabled:text-purple-500 flex items-center justify-center pr-1"
+        className="size-14 bg-primary text-white hover:text-text hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-surface-secondary disabled:text-muted flex items-center justify-center pr-1"
         rounded="rounded-full"
         paddingX="px-2"
       >

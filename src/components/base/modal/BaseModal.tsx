@@ -45,7 +45,7 @@ export const BaseModal: React.FC<ModalProps> = ({
         onClose();
       }
     },
-    [closeOnEsc, onClose],
+    [closeOnEsc, onClose]
   );
 
   // Scroll Locking & Focus Management
@@ -92,29 +92,31 @@ export const BaseModal: React.FC<ModalProps> = ({
       <div
         ref={modalRef}
         tabIndex={-1}
-        className={`relative z-10 w-full ${sizeClasses[size]} rounded-xl p-6 transition-all focus:outline-none dark:bg-zinc-900 animate-in fade-in zoom-in-95 duration-200`}
+        className={`relative z-10 w-full ${sizeClasses[size]} rounded-xl p-6 transition-all focus:outline-none bg-surface animate-in fade-in zoom-in-95 duration-200`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Body */}
-        <div className="rounded-xl bg-gray-800/80 p-5">
+        <div className="rounded-xl bg-surface p-5">
           {/* Header */}
           <div className="flex items-center justify-between pb-4">
             {title && (
-              <h3
-                id="modal-title"
-                className="text-lg font-semibold text-white"
-              >
+              <h3 id="modal-title" className="text-lg font-semibold text-text">
                 {title}
               </h3>
             )}
-            <BaseButton emitOnClick={()=>onClose()} className="bg-transparent hover:text-purple-500" paddingX="px-2" paddingY="py-1">
-                <span className="text-2xl leading-none">&times;</span>
+            <BaseButton
+              emitOnClick={() => onClose()}
+              className="bg-transparent hover:text-primary"
+              paddingX="px-2"
+              paddingY="py-1"
+            >
+              <span className="text-2xl leading-none">&times;</span>
             </BaseButton>
           </div>
           {children}
         </div>
       </div>
     </div>,
-    document.getElementById("portals")!,
+    document.getElementById("portals")!
   );
 };

@@ -67,7 +67,7 @@ function SignUp() {
 
   return (
     <div className="flex items-center justify-center h-screen">
-      <div className="rounded-xl p-5 md:p-10 bg-gray-900/90">
+      <div className="rounded-xl p-5 md:p-10 bg-surface">
         <h1 className="font-semibold text-xl">Create an account</h1>
 
         <form onSubmit={formSubmit} className="pt-4 mt-5 flex flex-col gap-y-7">
@@ -112,7 +112,7 @@ function SignUp() {
 
           <p>
             Already have an account?{" "}
-            <Link to="/login" className="text-purple-500">
+            <Link to="/login" className="text-primary">
               Log in
             </Link>
           </p>

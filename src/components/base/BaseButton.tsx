@@ -29,12 +29,12 @@ export interface BaseButtonProps {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-gray-700 hover:bg-gray-800 text-white",
-  secondary: "bg-zinc-700 hover:bg-zinc-800 text-white",
+  primary: "bg-primary hover:brightness-95 text-white",
+  secondary: "bg-surface-secondary hover:bg-border text-text",
   danger: "bg-red-600 hover:bg-red-700 text-white",
-  success: "bg-emerald-600 hover:bg-emerald-700 text-white",
-  outline: "bg-transparent border border-zinc-300 hover:bg-purple-500 text-white",
-  main: "bg-violet-600 hover:bg-violet-500 text-white",
+  success: "bg-green-600 hover:bg-green-700 text-white",
+  outline: "bg-transparent border border-border hover:bg-surface-secondary text-text",
+  main: "bg-primary hover:brightness-95 text-white",
   none: "",
 };
 

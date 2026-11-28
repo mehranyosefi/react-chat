@@ -1,3 +1,5 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-lime-*: initial;
   --color-fuchsia-*: initial;

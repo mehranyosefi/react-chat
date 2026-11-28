@@ -53,29 +53,29 @@ function BaseMenu({ items, onClose, position, backdrop = true }: BaseMenuProps) 
     <>
       <div
         className={`fixed inset-0 z-40 ${backdrop ? " bg-black/20 animate-in fade-in duration-150" : "bg-transparent"}`}
-       aria-hidden="true"
+        aria-hidden="true"
         onClick={onClose}
-        onContextMenu={(e)=>{
+        onContextMenu={(e) => {
           e.preventDefault();
           onClose();
         }}
-        onWheel={(e)=>e.preventDefault()}
-        onTouchMove={(e)=>e.preventDefault()}
+        onWheel={(e) => e.preventDefault()}
+        onTouchMove={(e) => e.preventDefault()}
       ></div>
 
       <div
         ref={menuRef}
         style={{
-          left:coords?.left??0,
-          top:coords?.top??0,
-          visibility:coords?"visible" : "hidden"
+          left: coords?.left ?? 0,
+          top: coords?.top ?? 0,
+          visibility: coords ? "visible" : "hidden",
         }}
-        className=" fixed z-50 w-40 h-auto bg-gray-800 text-white rounded-xl p-1 flex flex-col gap-1"
+        className="fixed z-50 w-40 h-auto bg-surface text-text rounded-xl p-1 flex flex-col gap-1"
       >
         {items.map((item) => (
           <BaseButton
             key={item.label}
-            className={`w-full text-left hover:bg-gray-700 ${item.danger ? "text-red-400" : ""}`}
+            className={`w-full text-left hover:bg-surface-secondary ${item.danger ? "text-red-500" : "text-text"}`}
             variant="none"
             rounded="rounded-lg"
             paddingX="px-3"
