@@ -28,11 +28,14 @@
     @apply h-full;
   }
   body {
-    background-image: url("/—Pngtree—3d rendered envelopes featuring chat_7228140.jpg");
+    background-image: url("../images/telegram-light-desktop-revised.png");
     @apply bg-background bg-no-repeat h-screen bg-cover text-text overflow-hidden;
   }
   #portals {
     @apply absolute w-full h-0 inset-0;
+  }
+  html.dark body {
+    background-image: url("../images/telegram-dark-desktop.png");
   }
 }
 @layer components {
