@@ -4,7 +4,7 @@ import BaseLoading from "../base/BaseLoading";
 
 const ContactList = lazy(() => import("../contact/ContactList"));
 const ConversationList = lazy(() => import("../conversation/ConversationList"));
-const ChatRoom = lazy(() => import("../chatRoom/ChatRoom"));
+const ChatRoom = lazy(() => import("../contact/chatRoom/ChatRoom"));
 
 function TabLoader({ component }: TabLoaderProps) {
   let Component;

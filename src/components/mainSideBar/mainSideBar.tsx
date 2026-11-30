@@ -79,10 +79,17 @@ function MainSideBar() {
                 <use className="size-10" href="/img/icons.svg#menu"></use>
               </svg>
               {showOptionMenu && (
-                <div className="menu-option absolute left-10 top-14 rounded-xl bg-surface p-5">
+                <div className="menu-option absolute left-10 top-14 rounded-xl border border-border bg-surface p-2 shadow-lg">
                   <ul className="list-none">
                     <li>
-                      <BaseButton emitOnClick={handleLogOut}>logLout</BaseButton>
+                      <BaseButton
+                        emitOnClick={handleLogOut}
+                        variant="none"
+                        paddingX="px-3"
+                        className="w-full text-left text-text hover:bg-surface-secondary"
+                      >
+                        Log out
+                      </BaseButton>
                     </li>
                   </ul>
                 </div>

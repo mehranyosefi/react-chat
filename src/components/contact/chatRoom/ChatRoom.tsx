@@ -1,25 +1,25 @@
 import { lazy, Suspense, useCallback, useEffect, useState, useRef, useLayoutEffect } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Conversation } from "../../services/conversation/conversation.type";
+import { Conversation } from "../../../services/conversation/conversation.type";
 import {
   createConversation,
   getConversationBycontactId,
-} from "../../services/conversation/conversation.api";
-import { useMessage } from "../../features/message/useMessage";
-import { Message } from "../../services/message/message.type";
+} from "../../../services/conversation/conversation.api";
+import { useMessage } from "../../../features/message/useMessage";
+import { Message } from "../../../services/message/message.type";
 import TextInputModel from "./TextInputModel";
-import { getUserByID } from "../../services/user/user.api";
-import { User } from "../../services/user/user.type";
+import { getUserByID } from "../../../services/user/user.api";
+import { User } from "../../../services/user/user.type";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../store";
-import { useConversations } from "../../features/conversation/useConversation";
-import BaseButton from "../base/BaseButton";
-import { popTab } from "../../features/tab/tabSlice";
-import { useMediaQuery } from "../../features/media/useMediaQuery";
-import { resetMessages } from "../../features/message/messageSlice";
-import { createConversationThunk } from "../../features/conversation/conversationSlice";
-const BaseMenu = lazy(() => import("../base/menu/BaseMenu"));
-const ConfirmModal = lazy(() => import("../base/modal/ConfirmModal"));
+import type { AppDispatch, RootState } from "../../../store";
+import { useConversations } from "../../../features/conversation/useConversation";
+import BaseButton from "../../base/BaseButton";
+import { popTab } from "../../../features/tab/tabSlice";
+import { useMediaQuery } from "../../../features/media/useMediaQuery";
+import { resetMessages } from "../../../features/message/messageSlice";
+import { createConversationThunk } from "../../../features/conversation/conversationSlice";
+const BaseMenu = lazy(() => import("../../base/menu/BaseMenu"));
+const ConfirmModal = lazy(() => import("../../base/modal/ConfirmModal"));
 
 function ChatRoom() {
   const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
@@ -415,11 +415,11 @@ function ChatRoom() {
         {showScrollBottomButton && (
           <button
             onClick={() => scrollToBottom("smooth")}
-            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-primary hover:brightness-95 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 opacity-75 cursor-pointer"
+            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-surface hover:bg-surface-secondary text-muted rounded-full shadow-md flex items-center justify-center transition-all duration-300 cursor-pointer"
             title="Scroll to bottom"
           >
-            <svg className="size-5 -rotate-90">
-              <use href="/img/icons.svg#arrow-back"></use>
+            <svg className="size-8">
+              <use href="/img/icons.svg#telegram-scroll-down"></use>
             </svg>
           </button>
         )}

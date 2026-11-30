@@ -81,6 +81,42 @@
 ----------------keyframse and mediaQueries-----------------
 ----------------------------------------------------------*/
 
+@layer components {
+  .messenger-emoji-picker {
+    --epr-bg-color: var(--surface);
+    --epr-text-color: var(--text);
+    --epr-picker-border-color: var(--border);
+    --epr-category-label-bg-color: var(--surface);
+    --epr-category-label-text-color: var(--muted);
+    --epr-search-input-bg-color: var(--surface-secondary);
+    --epr-search-input-bg-color-active: var(--surface-secondary);
+    --epr-search-input-text-color: var(--text);
+    --epr-search-input-placeholder-color: var(--muted);
+    --epr-search-border-color: var(--border);
+    --epr-search-border-color-active: var(--primary);
+    --epr-highlight-color: var(--primary);
+    --epr-hover-bg-color: var(--surface-secondary);
+    --epr-focus-bg-color: var(--surface-secondary);
+  }
+
+  .dark .messenger-emoji-picker {
+    --epr-bg-color: var(--surface);
+    --epr-text-color: var(--text);
+    --epr-picker-border-color: var(--border);
+    --epr-category-label-bg-color: var(--surface);
+    --epr-category-label-text-color: var(--muted);
+    --epr-search-input-bg-color: var(--surface-secondary);
+    --epr-search-input-bg-color-active: var(--surface-secondary);
+    --epr-search-input-text-color: var(--text);
+    --epr-search-input-placeholder-color: var(--muted);
+    --epr-search-border-color: var(--border);
+    --epr-search-border-color-active: var(--primary);
+    --epr-highlight-color: var(--primary);
+    --epr-hover-bg-color: var(--surface-secondary);
+    --epr-focus-bg-color: var(--surface-secondary);
+  }
+}
+
 @keyframes fade {
   from {
     transition: all;

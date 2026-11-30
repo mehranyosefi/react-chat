@@ -1,10 +1,10 @@
 import { KeyboardEvent, useEffect, useState, lazy, Suspense, useRef, useCallback } from "react";
-import BaseInput from "../base/BaseInput";
-import BaseButton from "../base/BaseButton";
+import BaseInput from "../../base/BaseInput";
+import BaseButton from "../../base/BaseButton";
 import type { EmojiClickData } from "emoji-picker-react";
-import { useOutsideClick } from "../../features/hooks/useOutsideClick";
+import { useOutsideClick } from "../../../features/hooks/useOutsideClick";
 const EmojiPicker = lazy(() => import("emoji-picker-react"));
-import BaseLoading from "../base/BaseLoading";
+import BaseLoading from "../../base/BaseLoading";
 
 function TextInputModel(props: {
   emitValue: (val: string) => void;
@@ -67,7 +67,13 @@ function TextInputModel(props: {
               "
             >
               <Suspense fallback={<BaseLoading />}>
-                <EmojiPicker onEmojiClick={handleEmojiSelect} width="100%" />
+                <EmojiPicker
+                  onEmojiClick={handleEmojiSelect}
+                  width="100%"
+                  className="messenger-emoji-picker"
+                  colorScheme="auto"
+                  cssLayer="epr"
+                />
               </Suspense>
             </div>
           )}
@@ -87,7 +93,7 @@ function TextInputModel(props: {
         disabled={model ? false : true}
         emitOnClick={sendMessage}
         type="button"
-        className="size-14 bg-primary text-white hover:text-text hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-surface-secondary disabled:text-muted flex items-center justify-center pr-1"
+        className="size-14 bg-primary text-white hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-primary disabled:text-white flex items-center justify-center pr-1"
         rounded="rounded-full"
         paddingX="px-2"
       >
