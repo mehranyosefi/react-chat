@@ -1,11 +1,11 @@
+import { ButtonHTMLAttributes } from "react";
 import { useNavigate } from "react-router"; // Use useNavigate for client-side navigation
 import { ReactNode } from "react";
 
 // 1. Define supported color variants
 export type ButtonVariant =
   "primary" | "secondary" | "danger" | "success" | "outline" | "none" | "main";
-export interface BaseButtonProps {
-  type?: "button" | "submit" | "reset";
+export interface BaseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
   emitOnClick?: () => void;
   to?: string;
@@ -52,6 +52,7 @@ function BaseButton({
   paddingX = "px-12",
   variant = "primary",
   rounded = "rounded-xl",
+  ...rest
 }: BaseButtonProps) {
   const navigate = useNavigate();
 
@@ -77,6 +78,7 @@ function BaseButton({
 
   return (
     <button
+      {...rest}
       className={buttonClassName}
       type={type}
       onClick={handleClick}

@@ -49,15 +49,30 @@ function TextInputModel(props: {
         <div ref={emojiPickerRef} className="relative">
           <BaseButton
             type="button"
+            variant="none"
             aria-label="Open emoji picker"
             aria-expanded={emojiPickerOpen}
             emitOnClick={() => setEmojiPickerOpen((open) => !open)}
-            className={`text-muted hover:text-primary size-6 ${emojiPickerOpen ? "text-primary!" : ""}`}
+            className={`size-6 ${emojiPickerOpen ? "text-muted" : "text-muted hover:text-primary"}`}
             paddingX="px-0"
             paddingY="py-0"
           >
-            <svg className="size-6">
-              <use href="/img/icons.svg#iconoir-emoji" />
+            <svg
+              viewBox="0 0 24 24"
+              className="size-6 text-current"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.5"
+            >
+              <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10" />
+              <path d="M16.5 14.5s-1.5 2-4.5 2s-4.5-2-4.5-2" />
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M15.5 9a.5.5 0 1 1 0-1a.5.5 0 0 1 0 1m-7 0a.5.5 0 1 1 0-1a.5.5 0 0 1 0 1"
+              />
             </svg>
           </BaseButton>
 
