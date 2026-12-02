@@ -79,14 +79,14 @@
 
   --background: #17212b;
   --surface: #212121;
-  --surface-secondary: #263442;
+  --surface-secondary: #2C2C2C;
   --primary: #8774E1;
   --text: #f5f7fa;
   --muted: #a0acb8;
   --border: #344454;
   --message-outgoing: #2b5278;
-  --message-incoming: #263442;
-  --input: #263442;
+  --message-incoming: #2C2C2C;
+  --input: #2C2C2C;
 }
 
 @theme inline {
