@@ -415,7 +415,7 @@ function ChatRoom() {
         {showScrollBottomButton && (
           <button
             onClick={() => scrollToBottom("smooth")}
-            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-surface hover:bg-surface-secondary text-muted rounded-full shadow-md flex items-center justify-center transition-all duration-300 cursor-pointer"
+            className="absolute bottom-44 right-12 md:right-32 z-10 size-12 md:size-14 bg-surface hover:bg-primary text-muted hover:text-white rounded-full shadow-md flex items-center justify-center transition-colors duration-300 cursor-pointer"
             title="Scroll to bottom"
           >
             <svg className="size-8">
