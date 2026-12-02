@@ -24,7 +24,7 @@ function Test() {
               aria-checked={isDark}
               onClick={() => setIsDark((current) => !current)}
               className={`relative h-6 w-11 rounded-full transition-colors ${
-                isDark ? "bg-primary" : "bg-gray-300"
+                isDark ? "bg-primary" : "bg-border"
               }`}
             >
               <span

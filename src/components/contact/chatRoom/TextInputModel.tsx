@@ -1,10 +1,10 @@
 import { KeyboardEvent, useEffect, useState, lazy, Suspense, useRef, useCallback } from "react";
-import BaseInput from "../base/BaseInput";
-import BaseButton from "../base/BaseButton";
+import BaseInput from "../../base/BaseInput";
+import BaseButton from "../../base/BaseButton";
 import type { EmojiClickData } from "emoji-picker-react";
-import { useOutsideClick } from "../../features/hooks/useOutsideClick";
+import { useOutsideClick } from "../../../features/hooks/useOutsideClick";
 const EmojiPicker = lazy(() => import("emoji-picker-react"));
-import BaseLoading from "../base/BaseLoading";
+import BaseLoading from "../../base/BaseLoading";
 
 function TextInputModel(props: {
   emitValue: (val: string) => void;
@@ -44,7 +44,7 @@ function TextInputModel(props: {
   return (
     <div className="text-input-model flex items-center gap-x-2 mb-7">
       <div
-        className={`rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-gray-800 ${classes}`}
+        className={`rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-surface ${classes}`}
       >
         <div ref={emojiPickerRef} className="relative">
           <BaseButton
@@ -52,7 +52,7 @@ function TextInputModel(props: {
             aria-label="Open emoji picker"
             aria-expanded={emojiPickerOpen}
             emitOnClick={() => setEmojiPickerOpen((open) => !open)}
-            className={`text-gray-300 hover:text-purple-500 size-6 ${emojiPickerOpen ? "text-purple-500!" : ""}`}
+            className={`text-muted hover:text-primary size-6 ${emojiPickerOpen ? "text-primary!" : ""}`}
             paddingX="px-0"
             paddingY="py-0"
           >
@@ -67,7 +67,13 @@ function TextInputModel(props: {
               "
             >
               <Suspense fallback={<BaseLoading />}>
-                <EmojiPicker onEmojiClick={handleEmojiSelect} width="100%" />
+                <EmojiPicker
+                  onEmojiClick={handleEmojiSelect}
+                  width="100%"
+                  className="messenger-emoji-picker"
+                  colorScheme="auto"
+                  cssLayer="epr"
+                />
               </Suspense>
             </div>
           )}
@@ -79,7 +85,7 @@ function TextInputModel(props: {
           updateModel={(val: string) => updateModel(val)}
           className="text-input-model__input"
         />
-        <svg className="size-6 cursor-pointer text-gray-300 hover:text-purple-500 transition duration-300">
+        <svg className="size-6 cursor-pointer text-muted hover:text-primary transition duration-300">
           <use className="size-6" href="/img/icons.svg#attachment-light"></use>
         </svg>
       </div>
@@ -87,8 +93,7 @@ function TextInputModel(props: {
         disabled={model ? false : true}
         emitOnClick={sendMessage}
         type="button"
-        className="size-14 bg-gray-900/80 text-purple-400 hover:text-white hover:bg-purple-500 transition-colors duration-300
-     disabled:opacity-70 disabled:hover:bg-gray-900/80 disabled:text-purple-500 flex items-center justify-center pr-1"
+        className="size-14 bg-primary text-white hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-primary disabled:text-white flex items-center justify-center pr-1"
         rounded="rounded-full"
         paddingX="px-2"
       >

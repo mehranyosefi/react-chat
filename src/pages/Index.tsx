@@ -1,9 +1,7 @@
-import ChatRoom from "../components/chatRoom/ChatRoom";
+import ChatRoom from "../components/contact/chatRoom/ChatRoom";
 
 function Index() {
-    return (
-        <ChatRoom></ChatRoom>
-    );
+  return <ChatRoom></ChatRoom>;
 }
 
 export default Index;

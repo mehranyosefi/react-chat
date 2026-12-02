@@ -48,11 +48,11 @@ function AppLayout() {
   // }, [userId, dispatch])
 
   return (
-    <div className="app w-screen h-screen overflow-hidden backdrop-blur-sm bg-black/50">
+    <div className="app w-screen h-screen overflow-hidden bg-background/10">
       <div className="mx-auto max-w-[2150px] h-screen p-0 md:p-8">
         <div className="flex h-full md:h-[calc(100vh-64px)]">
           <div
-            className={`w-full md:w-96 h-full md:rounded-3xl p-5 bg-gray-800 flex-col ${
+            className={`w-full md:w-96 h-full md:rounded-3xl p-5 bg-surface flex-col ${
               isChatOpen ? "hidden md:flex" : "flex"
             }`}
           >

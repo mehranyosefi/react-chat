@@ -30,9 +30,12 @@ export default function ConversationItem({
   };
 
   return (
-    <li onClick={() => handleSelectConversation()} className="cursor-pointer hover:bg-gray-600/40 rounded-md p-2">
+    <li
+      onClick={() => handleSelectConversation()}
+      className="cursor-pointer hover:bg-surface-secondary rounded-md p-2"
+    >
       <div className="flex gap-3 grow">
-        <div className="size-16 bg-gray-800 rounded-full flex items-center justify-center">
+        <div className="size-16 bg-surface-secondary rounded-full flex items-center justify-center">
           {/* TODO use a light package for svg */}
           <svg className="size-10">
             <use className="size-810" href="/img/icons.svg#avatar-line"></use>

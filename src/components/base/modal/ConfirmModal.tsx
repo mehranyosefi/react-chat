@@ -24,11 +24,11 @@ function ConfirmModal({
 }: ConfirmModalProps) {
   return (
     <BaseModal isOpen={isOpen} onClose={onClose} title={title} size="sm">
-      <p className="text-sm text-gray-300 pb-5">{message}</p>
+      <p className="text-sm text-muted pb-5">{message}</p>
 
       <div className="flex justify-end gap-x-2">
         <BaseButton
-          className="hover:bg-gray-700 text-gray-300"
+          className="hover:bg-surface-secondary text-text"
           variant="none"
           paddingX="px-4"
           paddingY="py-2"

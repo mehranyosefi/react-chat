@@ -51,8 +51,7 @@ function MainSideBar() {
   }
   const openCreateContact = () => {
     setCreateContactModalIsOpen(true);
-  }
-
+  };
 
   return (
     <div className="relative h-full">
@@ -61,7 +60,7 @@ function MainSideBar() {
           {isSubTab ? (
             <BaseButton
               emitOnClick={handleBackButton}
-              className="size-10 flex items-center justify-center text-gray-300 transition-colors duration-300 hover:bg-gray-600/40"
+              className="size-10 flex items-center justify-center text-muted transition-colors duration-300 hover:bg-surface-secondary"
               paddingX="0"
               paddingY="0"
               variant="none"
@@ -75,15 +74,22 @@ function MainSideBar() {
             <div ref={optionMenuRef}>
               <svg
                 onClick={() => setShowOptionMenu(!showOptionMenu)}
-                className="size-10 cursor-pointer text-gray-300 transition-colors duration-300 hover:text-gray-100"
+                className="size-10 cursor-pointer text-muted transition-colors duration-300 hover:text-text"
               >
                 <use className="size-10" href="/img/icons.svg#menu"></use>
               </svg>
               {showOptionMenu && (
-                <div className="menu-option absolute left-10 top-14 rounded-xl bg-gray-900 p-5">
+                <div className="menu-option absolute left-10 top-14 rounded-xl border border-border bg-surface p-2 shadow-lg">
                   <ul className="list-none">
                     <li>
-                      <BaseButton emitOnClick={handleLogOut}>logLout</BaseButton>
+                      <BaseButton
+                        emitOnClick={handleLogOut}
+                        variant="none"
+                        paddingX="px-3"
+                        className="w-full text-left text-text hover:bg-surface-secondary"
+                      >
+                        Log out
+                      </BaseButton>
                     </li>
                   </ul>
                 </div>
@@ -91,7 +97,7 @@ function MainSideBar() {
             </div>
           )}
           {activeTabId !== "chatroom" && (
-            <div className="flex items-center w-[calc(100%-56px)] bg-gray-700/50 rounded-3xl">
+            <div className="flex items-center w-[calc(100%-56px)] bg-surface-secondary rounded-3xl">
               <svg className="size-7 ml-3">
                 <use className="size-7" href="/img/icons.svg#search-rounded"></use>
               </svg>
@@ -102,7 +108,7 @@ function MainSideBar() {
       </div>
       {/* <Tabs /> */}
       <div className="grow overflow-hidden h-full">
-         <CreateContactContext.Provider value={openCreateContact}>
+        <CreateContactContext.Provider value={openCreateContact}>
           <Tabs />
         </CreateContactContext.Provider>
       </div>
