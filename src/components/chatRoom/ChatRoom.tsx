@@ -16,8 +16,6 @@ import { useConversations } from "../../features/conversation/useConversation";
 import BaseButton from "../base/BaseButton";
 import { popTab } from "../../features/tab/tabSlice";
 import { useMediaQuery } from "../../features/media/useMediaQuery";
-import { resetMessages } from "../../features/message/messageSlice";
-import { createConversationThunk } from "../../features/conversation/conversationSlice";
 const BaseMenu = lazy(() => import("../base/menu/BaseMenu"));
 const ConfirmModal = lazy(() => import("../base/modal/ConfirmModal"));
 
@@ -27,6 +25,7 @@ function ChatRoom() {
   const [contact, setContact] = useState<User>();
   const [conversation, setConversation] = useState<Conversation>();
   const currentUserId = useAppSelector((state) => state?.user?.id);
+  const [conversationContactId, setConversationContactId] = useState<string | null>(null);
   const { joinToConversation, leaveConversation, getConversations, createConversation } =
     useConversations();
   const isSocketConnected = useAppSelector((state) => state.socket.connected);
@@ -69,14 +68,19 @@ function ChatRoom() {
   //Fetch conversation and join to that
   useEffect(() => {
     setConversation(undefined);
+    setConversationContactId(null);
+
     let isMounted = true;
 
     const handleFetchData = async () => {
       try {
         const { data } = await getConversationBycontactId(contactId!);
-        if (isMounted) setConversation(data);
+
+        if (isMounted) {
+          setConversation(data);
+          setConversationContactId(contactId!);
+        }
       } catch (error) {
-        // if (error?.data?.status === "fail" && error.status === 404) return navigate("/");
         console.error(error);
       }
     };
@@ -127,13 +131,13 @@ function ChatRoom() {
 
   //Fetch messages once conversation is loaded
   useEffect(() => {
-    if (!conversation?._id) {
-      dispatch(resetMessages());
-      return;
-    }
+    // No contact or conversation
+    if (!contactId || !conversation?._id) return;
 
+    // Prevent fetching messages from the previous conversation
+    if (conversationContactId !== contactId) return;
     getMessages(false, conversation._id, 20);
-  }, [conversation?._id, contactId, getMessages, dispatch]);
+  }, [contactId, conversation?._id, conversationContactId, getMessages]);
 
   // Initial scroll to bottom when messages are first loaded for a conversation
   useLayoutEffect(() => {

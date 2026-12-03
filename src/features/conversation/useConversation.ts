@@ -26,7 +26,7 @@ export function useConversations() {
     [dispatch]
   );
 
-  const getConversationByhatId = useCallback((contactId: string)=>{
+  const getConversationBycontactId = useCallback((contactId: string)=>{
     return dispatch(getConversationBycontactIdThunk(contactId))
   }, [dispatch])
 
@@ -57,7 +57,7 @@ export function useConversations() {
     getConversations,
     createConversation,
     deleteConversation,
-    getConversationByhatId,
+    getConversationBycontactId,
     joinToConversation,
     leaveConversation,
     createStatus,

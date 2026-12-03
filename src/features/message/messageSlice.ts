@@ -55,15 +55,20 @@ export const getMessagesThunk = createAsyncThunk<
       return rejectWithValue(getErrorMessage(error));
     }
   },
-  {
-    condition: ({ conversationId, force }, { getState }) => {
-      const state = getState().message;
-      const status = state.fetchStatusByConversationId[conversationId] ?? "idle";
-      if (status === "loading") return false;
-      if (status === "succeeded" && !force) return false;
-      return true;
-    },
-  }
+ {
+  condition: ({ conversationId, force }, { getState }) => {
+    const state = getState().message;
+    const messages = state.byConversationId[conversationId];
+    const status =
+      state.fetchStatusByConversationId[conversationId] ?? "idle";
+    // Already fetching: don't make another request
+    if (status === "loading") return false;
+    // Messages already exist: don't fetch again
+    if (messages && messages.length > 0 && !force) return false;
+
+    return true;
+  },
+}
 );
 
 export const getOlderMessagesThunk = createAsyncThunk<
@@ -149,7 +154,6 @@ export const updateMessageThunk = createAsyncThunk<
   { rejectValue: { messageId: string; message: string } }
 >("message/updateMessage", async ({ conversationId, messageId, content }, { rejectWithValue }) => {
   try {
-    console.log("sending edit:", { conversationId, messageId, content });
     await emitWithTimeout<{ message: Message }>("message:edit", {
       conversationId,
       messageId,
