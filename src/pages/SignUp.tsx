@@ -113,7 +113,7 @@ function SignUp() {
           <p>
             Already have an account?{" "}
             <Link to="/login" className="text-primary">
-              Log in
+              Sign in
             </Link>
           </p>
 

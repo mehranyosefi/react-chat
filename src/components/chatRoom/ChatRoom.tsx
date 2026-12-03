@@ -325,11 +325,11 @@ function ChatRoom() {
   }
 
   return (
-    <div className="flex flex-col justify-between h-full p-5 md:px-24 relative">
+    <div className="flex flex-col justify-between h-full py-5 px-2 md:px-24 relative">
       {/* Top Bar */}
       <div className="flex items-center gap-x-2">
         <BaseButton
-          className="md:hidden size-10 flex items-center justify-center text-muted transition-colors duration-300 hover:bg-surface-secondary"
+          className="md:hidden size-10 flex items-center justify-center text-muted transition-colors duration-300 bg-surface-secondary hover:bg-surface"
           paddingX="0"
           paddingY="0"
           variant="none"
@@ -446,7 +446,7 @@ function ChatRoom() {
             </div>
           )}
           <TextInputModel
-            classes="grow py-2"
+            classes="w-[calc(100%-64px)] py-2"
             emitValue={handleSendMessage}
             editValue={editingMessage?.content ?? ""}
             onCancel={() => setEditingMessage(null)}

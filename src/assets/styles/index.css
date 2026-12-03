@@ -56,7 +56,7 @@
     animation: slide-right 0.2s ease-out;
   }
   .text-input-model__input {
-    @apply grow px-2;
+    @apply w-[calc(100%-52px)] px-2;
     .input__scaffold {
       @apply border-none outline-none;
       input {
