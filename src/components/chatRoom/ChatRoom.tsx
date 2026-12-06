@@ -431,7 +431,7 @@ function ChatRoom() {
         {/* Input Field */}
         <div className="mx-auto w-full pb-4">
           {editingMessage && (
-            <div className=" flex items-center justify-between px-4 py-2 mb-1 text-sm text-text bg-surface rounded-2xl">
+            <div className=" flex items-center justify-between px-4 py-2 mb-1 text-sm text-text bg-surface rounded-2xl ml-2 w-[calc(100%-76px)]">
               <span className="truncate">Editing message</span>
               <BaseButton
                 className="size-7 shrink-0 flex items-center justify-center text-muted hover:text-text bg-surface-secondary"

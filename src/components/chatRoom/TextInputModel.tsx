@@ -14,46 +14,78 @@ function TextInputModel(props: {
 }) {
   const { emitValue, classes = "", editValue = "", onCancel } = props;
   const [model, updateModel] = useState<string>("");
+  const editorRef = useRef<HTMLParagraphElement>(null);
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
   const emojiPickerRef = useRef<HTMLDivElement>(null);
 
-  function sendMessage(): void {
-    const message = model.trim();
+  function sendMessage() {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    const message = editor.innerText.trim();
     if (!message) return;
 
     emitValue(message);
+    editor.textContent = "";
     updateModel("");
     setEmojiPickerOpen(false);
   }
 
   useEffect(() => {
+    if (editorRef.current) {
+      editorRef.current.textContent = editValue;
+    }
     updateModel(editValue);
   }, [editValue]);
-  function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
-    if (e.key === "Enter") sendMessage();
-    if (e.key === "Escape") onCancel?.();
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.nativeEvent.isComposing) return;
+
+    if (event.key === "Escape") {
+      if (emojiPickerOpen) setEmojiPickerOpen(false);
+      else onCancel?.();
+      return;
+    }
+
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      if (!event.repeat) sendMessage();
+    }
   }
   const handleEmojiSelect = useCallback((emojiData: EmojiClickData) => {
-    updateModel((current) => current + emojiData.emoji);
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    editor.append(document.createTextNode(emojiData.emoji));
+    updateModel(editor.innerText);
+
+    editor.focus();
+    const range = document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
   }, []);
+
   const closeEmojiPicker = useCallback(() => {
     setEmojiPickerOpen(false);
   }, []);
   useOutsideClick(emojiPickerRef, closeEmojiPicker);
 
   return (
-    <div className="text-input-model flex items-center gap-x-2 mb-7">
+    <div className=" px-2 relative flex items-center gap-x-2 mb-7">
       <div
-        className={`rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-surface ${classes}`}
+        className={`relative rounded-3xl rounded-br-none px-4 py-0 flex items-center gap-x-1 bg-surface ${classes}`}
       >
-        <div ref={emojiPickerRef} className="relative">
+        <div ref={emojiPickerRef}>
           <BaseButton
             type="button"
             variant="none"
             aria-label="Open emoji picker"
             aria-expanded={emojiPickerOpen}
             emitOnClick={() => setEmojiPickerOpen((open) => !open)}
-            className={`size-6 ${emojiPickerOpen ? "text-muted" : "text-muted hover:text-primary"}`}
+            className={`size-6 absolute left-4 bottom-5 ${emojiPickerOpen ? "text-muted" : "text-muted hover:text-primary"}`}
             paddingX="px-0"
             paddingY="py-0"
           >
@@ -94,13 +126,24 @@ function TextInputModel(props: {
           )}
         </div>
         {/* <input type="text" onInput={(e) => } className="grow border-none outline-none py-2 m-2 pl-2" placeholder="Message" /> */}
-        <BaseInput
+        {/* <BaseInput
           onKeyDown={handleKeyDown}
           model={model}
           updateModel={(val: string) => updateModel(val)}
           className="text-input-model__input"
-        />
-        <svg className="size-6 cursor-pointer text-muted hover:text-primary transition duration-300">
+        /> */}
+        <p
+          ref={editorRef}
+          contentEditable="plaintext-only"
+          role="textbox"
+          aria-label="Message"
+          aria-multiline={true}
+          onInput={(event) => updateModel(event.currentTarget.innerText)}
+          onKeyDown={handleKeyDown}
+          className="min-w-0 max-w-[calc(100%-54px)] mx-auto flex-1 max-h-36 overflow-y-auto whitespace-pre-wrap
+             [overflow-wrap:anywhere] px-2 py-5 focus-visible:outline-none focus-visible:outline-primary"
+        ></p>
+        <svg className="size-6 cursor-pointer text-muted hover:text-primary transition duration-300 absolute bottom-5 right-4">
           <use className="size-6" href="/img/icons.svg#attachment-light"></use>
         </svg>
       </div>
@@ -108,7 +151,7 @@ function TextInputModel(props: {
         disabled={model ? false : true}
         emitOnClick={sendMessage}
         type="button"
-        className="size-14 bg-primary text-white hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-primary disabled:text-white flex items-center justify-center pr-1"
+        className="size-14 bg-primary text-white hover:bg-primary transition-colors duration-300 disabled:opacity-70 disabled:hover:bg-primary disabled:text-white flex items-center justify-center pr-1 absolute right-0 bottom-0"
         rounded="rounded-full"
         paddingX="px-2"
       >
