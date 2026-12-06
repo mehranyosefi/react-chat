@@ -141,7 +141,7 @@ function TextInputModel(props: {
           onInput={(event) => updateModel(event.currentTarget.innerText)}
           onKeyDown={handleKeyDown}
           className="min-w-0 max-w-[calc(100%-54px)] mx-auto flex-1 max-h-36 overflow-y-auto whitespace-pre-wrap
-             [overflow-wrap:anywhere] px-2 py-5 focus-visible:outline-none focus-visible:outline-primary"
+             [overflow-wrap:anywhere] px-2 py-3 focus-visible:outline-none focus-visible:outline-primary"
         ></p>
         <svg className="size-6 cursor-pointer text-muted hover:text-primary transition duration-300 absolute bottom-5 right-4">
           <use className="size-6" href="/img/icons.svg#attachment-light"></use>
