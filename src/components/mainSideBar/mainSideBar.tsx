@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useOutsideClick } from "../../features/hooks/useOutsideClick";
 // import { logout } from "../../services/auth/auth.api";
 import BaseButton from "../base/BaseButton";
+import BaseSwitchInput from "../base/BaseSwitchInput";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState, AppDispatch } from "../../store";
 import { popTab, pushTab } from "../../features/tab/tabSlice";
@@ -19,6 +20,7 @@ import { CreateContactContext } from "../contact/CreateContactContext";
 function MainSideBar() {
   const navigate = useNavigate();
   const [showOptionMenu, setShowOptionMenu] = useState<boolean>(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
   // const { session } = useSelector(store => store.user);
   const optionMenuRef = useRef<null>(null);
   const [createContactModalIsOpen, setCreateContactModalIsOpen] = useState(false);
@@ -30,6 +32,15 @@ function MainSideBar() {
   const { contacts } = useContacts();
 
   useOutsideClick(optionMenuRef, () => setShowOptionMenu(false));
+
+  function handleThemeChange(checked: boolean) {
+    setIsDarkMode(checked);
+
+    const theme = checked ? "dark" : "light";
+
+    localStorage.setItem("theme", theme);
+    document.documentElement.classList.toggle("dark", checked);
+  }
   function handleLogOut() {
     try {
       //TODO handle logout service
@@ -81,6 +92,22 @@ function MainSideBar() {
               {showOptionMenu && (
                 <div className="menu-option absolute left-10 top-14 rounded-xl border border-border bg-surface p-2 shadow-lg">
                   <ul className="list-none">
+                    <li>
+                      <BaseSwitchInput
+                        aria-label="Night Mode"
+                        checked={isDarkMode}
+                        updateModel={handleThemeChange}
+                        className="w-full"
+                        prepend={
+                          <div className="flex items-center gap-3">
+                            <svg className="size-5 text-muted">
+                              <use href="/img/icons.svg#moon"></use>
+                            </svg>
+                            <span className="text-text">Night Mode</span>
+                          </div>
+                        }
+                      />
+                    </li>
                     <li>
                       <BaseButton
                         emitOnClick={handleLogOut}

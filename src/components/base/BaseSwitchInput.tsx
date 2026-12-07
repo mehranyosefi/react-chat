@@ -33,7 +33,7 @@ function BaseSwitchInput(props: BaseSwitchInputProps) {
           value={value}
           role="switch"
           aria-checked={checked}
-          aria-label={label || undefined}
+          aria-label={label || inputProps["aria-label"] || undefined}
           checked={checked}
           onChange={(event) => {
             updateModel?.(event.target.checked);
