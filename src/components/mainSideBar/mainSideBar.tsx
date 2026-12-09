@@ -1,7 +1,6 @@
-import { useCallback, useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useOutsideClick } from "../../features/hooks/useOutsideClick";
-// import { logout } from "../../services/auth/auth.api";
 import BaseButton from "../base/BaseButton";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState, AppDispatch } from "../../store";
@@ -10,29 +9,43 @@ import Tabs from "../tabs/Tabs";
 import CreateContactForm from "../contact/CreateContactForm";
 import { BaseModal } from "../base/modal/BaseModal";
 import { ApiError } from "../../features/api/apiClient.type";
-import { useMediaQuery } from "../../features/media/useMediaQuery";
 import { logout } from "../../features/auth/authSlice";
 import { useConversations } from "../../features/conversation/useConversation";
 import { useContacts } from "../../features/contact/useContacts";
 import { CreateContactContext } from "../contact/CreateContactContext";
 
+const OptionMenu = lazy(() => import("./OptionMenu"));
+
 function MainSideBar() {
   const navigate = useNavigate();
   const [showOptionMenu, setShowOptionMenu] = useState<boolean>(false);
-  // const { session } = useSelector(store => store.user);
-  const optionMenuRef = useRef<null>(null);
+  const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
+
+  const optionMenuRef = useRef<HTMLDivElement | null>(null);
   const [createContactModalIsOpen, setCreateContactModalIsOpen] = useState(false);
+
   const dispatch = useDispatch<AppDispatch>();
   const activeTabId = useSelector((state: RootState) => state.tab.activeTabId);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+
   const isSubTab = activeTabId === "contacts" || activeTabId === "chatroom";
+
   const { conversations } = useConversations();
   const { contacts } = useContacts();
 
   useOutsideClick(optionMenuRef, () => setShowOptionMenu(false));
+
+  function handleThemeChange(checked: boolean) {
+    setIsDarkMode(checked);
+
+    const theme = checked ? "dark" : "light";
+
+    localStorage.setItem("theme", theme);
+    document.documentElement.classList.toggle("dark", checked);
+  }
+
   function handleLogOut() {
     try {
-      //TODO handle logout service
+      // TODO: handle logout service
       dispatch(logout());
       localStorage.removeItem("access_token");
       localStorage.removeItem("refresh_token");
@@ -43,12 +56,15 @@ function MainSideBar() {
       console.error(apiError.message);
     }
   }
+
   function handleBackButton(): void {
     dispatch(popTab());
+
     if (activeTabId === "chatroom") {
       navigate("/");
     }
   }
+
   const openCreateContact = () => {
     setCreateContactModalIsOpen(true);
   };
@@ -78,24 +94,19 @@ function MainSideBar() {
               >
                 <use className="size-10" href="/img/icons.svg#menu"></use>
               </svg>
+
               {showOptionMenu && (
-                <div className="menu-option absolute left-10 top-14 rounded-xl border border-border bg-surface p-2 shadow-lg">
-                  <ul className="list-none">
-                    <li>
-                      <BaseButton
-                        emitOnClick={handleLogOut}
-                        variant="none"
-                        paddingX="px-3"
-                        className="w-full text-left text-text hover:bg-surface-secondary"
-                      >
-                        Log out
-                      </BaseButton>
-                    </li>
-                  </ul>
-                </div>
+                <Suspense fallback={null}>
+                  <OptionMenu
+                    isDarkMode={isDarkMode}
+                    onThemeChange={handleThemeChange}
+                    onLogOut={handleLogOut}
+                  />
+                </Suspense>
               )}
             </div>
           )}
+
           {activeTabId !== "chatroom" && (
             <div className="flex items-center w-[calc(100%-56px)] bg-surface-secondary rounded-3xl">
               <svg className="size-7 ml-3">
@@ -106,12 +117,13 @@ function MainSideBar() {
           )}
         </div>
       </div>
-      {/* <Tabs /> */}
+
       <div className="grow overflow-hidden h-full">
         <CreateContactContext.Provider value={openCreateContact}>
           <Tabs />
         </CreateContactContext.Provider>
       </div>
+
       {activeTabId !== "chatroom" &&
         ((activeTabId === "conversations" && conversations.length != 0) ||
           (activeTabId === "contacts" && contacts.length != 0)) && (
@@ -145,9 +157,7 @@ function MainSideBar() {
         title="New Contact"
         size="md"
       >
-        <CreateContactForm
-          handleClose={() => setCreateContactModalIsOpen(false)}
-        ></CreateContactForm>
+        <CreateContactForm handleClose={() => setCreateContactModalIsOpen(false)} />
       </BaseModal>
     </div>
   );
