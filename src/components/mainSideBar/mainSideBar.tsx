@@ -8,8 +8,6 @@ import { popTab, pushTab } from "../../features/tab/tabSlice";
 import Tabs from "../tabs/Tabs";
 import CreateContactForm from "../contact/CreateContactForm";
 import { BaseModal } from "../base/modal/BaseModal";
-import { ApiError } from "../../features/api/apiClient.type";
-import { logout } from "../../features/auth/authSlice";
 import { useConversations } from "../../features/conversation/useConversation";
 import { useContacts } from "../../features/contact/useContacts";
 import { CreateContactContext } from "../contact/CreateContactContext";
@@ -19,7 +17,6 @@ const OptionMenu = lazy(() => import("./OptionMenu"));
 function MainSideBar() {
   const navigate = useNavigate();
   const [showOptionMenu, setShowOptionMenu] = useState<boolean>(false);
-  const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
 
   const optionMenuRef = useRef<HTMLDivElement | null>(null);
   const [createContactModalIsOpen, setCreateContactModalIsOpen] = useState(false);
@@ -33,29 +30,6 @@ function MainSideBar() {
   const { contacts } = useContacts();
 
   useOutsideClick(optionMenuRef, () => setShowOptionMenu(false));
-
-  function handleThemeChange(checked: boolean) {
-    setIsDarkMode(checked);
-
-    const theme = checked ? "dark" : "light";
-
-    localStorage.setItem("theme", theme);
-    document.documentElement.classList.toggle("dark", checked);
-  }
-
-  function handleLogOut() {
-    try {
-      // TODO: handle logout service
-      dispatch(logout());
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("refresh_token");
-
-      navigate("/login");
-    } catch (error) {
-      const apiError = error as ApiError;
-      console.error(apiError.message);
-    }
-  }
 
   function handleBackButton(): void {
     dispatch(popTab());
@@ -97,11 +71,7 @@ function MainSideBar() {
 
               {showOptionMenu && (
                 <Suspense fallback={null}>
-                  <OptionMenu
-                    isDarkMode={isDarkMode}
-                    onThemeChange={handleThemeChange}
-                    onLogOut={handleLogOut}
-                  />
+                  <OptionMenu />
                 </Suspense>
               )}
             </div>
