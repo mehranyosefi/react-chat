@@ -1,3 +1,4 @@
+
 import { useId } from "react";
 import BaseSwitchInputV2 from "../base/inputs/BaseSwitchInputV2";
 import type { BaseSwitchInputV2Props } from "../base/inputs/input.types";
@@ -22,16 +23,15 @@ function SwitchFieldV2({
   const descriptionId = `${generatedId}-description`;
 
   return (
-    <div className={`flex w-full items-center justify-between gap-4 ${className}`}>
+    <label
+      className={`flex min-h-12 w-full items-center justify-between gap-4 ${className} ${
+        disabled ? "cursor-not-allowed" : "cursor-pointer"
+      }`}
+    >
       <div className="flex flex-col gap-1">
-        <label
-          htmlFor={generatedId}
-          className={`text-sm font-medium text-text ${
-            disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
-          }`}
-        >
+        <span className="text-sm font-medium text-text">
           {label}
-        </label>
+        </span>
 
         {description && (
           <p id={descriptionId} className="text-xs text-muted">
@@ -49,7 +49,7 @@ function SwitchFieldV2({
         disabled={disabled}
         aria-describedby={description ? descriptionId : undefined}
       />
-    </div>
+    </label>
   );
 }
 
