@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import TextFieldV2 from "../components/fields/TextFieldV2";
+import PasswordFieldV2 from "../components/fields/PasswordFieldV2";
+import SwitchFieldV2 from "../components/fields/SwitchFieldV2";
+
 function Test() {
   const [isDark, setIsDark] = useState(false);
+  const [isNotificationsEnabled, setIsNotificationsEnabled] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+
+    return () => {
+      document.documentElement.classList.remove("dark");
+    };
+  }, [isDark]);
+
   return (
-    <div
-      className={`${isDark ? "dark" : ""} fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-background p-4 text-text`}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-background p-4 text-text">
       <div className="flex h-full max-h-[800px] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl">
         {/* Header */}
         <header className="flex items-center justify-between border-b border-border bg-surface-secondary px-5 py-4">
@@ -45,6 +57,61 @@ function Test() {
           <div className="self-center rounded-full bg-surface-secondary px-4 py-1 text-xs text-muted">
             Today
           </div>
+
+          {/* V2 Components Test */}
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              alert("Form submitted successfully!");
+            }}
+            className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5"
+          >
+            <h2 className="text-base font-semibold">Input Components V2 Test</h2>
+
+            <TextFieldV2
+              label="Full Name"
+              name="fullName"
+              placeholder="Enter your name"
+              description="Please enter your full name."
+            />
+
+            <TextFieldV2
+              label="Email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              required
+            />
+
+            <PasswordFieldV2
+              label="Password"
+              name="password"
+              placeholder="Enter your password"
+              minLength={8}
+              description="Password must contain at least 8 characters."
+            />
+
+            <SwitchFieldV2
+              label="Notifications"
+              description="Enable or disable notifications."
+              checked={isNotificationsEnabled}
+              onChange={setIsNotificationsEnabled}
+            />
+
+            <p className="text-xs text-muted">
+              Notifications are currently{" "}
+              <span className="font-semibold text-text">
+                {isNotificationsEnabled ? "enabled" : "disabled"}
+              </span>
+              .
+            </p>
+            <button
+              type="submit"
+              className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white"
+            >
+              Submit
+            </button>
+          </form>
 
           {/* Incoming message */}
           <div className="max-w-[75%] self-start rounded-2xl rounded-bl-sm border border-border bg-message-incoming px-4 py-3">
