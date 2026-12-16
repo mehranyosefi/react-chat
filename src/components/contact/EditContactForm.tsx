@@ -3,14 +3,10 @@ import { useContacts } from "../../features/contact/useContacts";
 import { useOutsideClick } from "../../features/hooks/useOutsideClick";
 import { EditContactFormProps } from "../../types/components";
 import BaseButton from "../base/BaseButton";
-import BaseInput from "../base/BaseInput";
+import TextFieldV2 from "../fields/TextFieldV2";
 
 function EditContactForm(props: EditContactFormProps) {
-  const {
-    id,
-    currentName,
-    handleClose,
-  } = props;
+  const { id, currentName, handleClose } = props;
 
   const { updateContact } = useContacts();
   const formModel = useRef(null);
@@ -38,37 +34,25 @@ function EditContactForm(props: EditContactFormProps) {
   return (
     <div className="create-form">
       <div className="create-form__container">
-        <form
-          onSubmit={handleEditContact}
-          className="flex flex-col gap-y-7"
-          ref={formModel}
-        >
+        <form onSubmit={handleEditContact} className="flex flex-col gap-y-7" ref={formModel}>
           <div className="create-form__body flex flex-col gap-y-5">
             <div className="flex gap-x-2">
-              <BaseInput
+              <TextFieldV2
                 label="name"
                 name="name"
                 defaultValue={currentName}
-                className="flex gap-x-4 w-full"
+                className="w-full"
                 required
               />
             </div>
           </div>
 
           <div className="create-form__footer flex gap-x-5 justify-around">
-            <BaseButton
-              type="submit"
-              isLoading={loading}
-              className="flex-1 min-w-0"
-            >
+            <BaseButton type="submit" isLoading={loading} className="flex-1 min-w-0">
               SAVE
             </BaseButton>
 
-            <BaseButton
-              emitOnClick={handleClose}
-              variant="outline"
-              className="flex-1 min-w-0"
-            >
+            <BaseButton emitOnClick={handleClose} variant="outline" className="flex-1 min-w-0">
               CANCEL
             </BaseButton>
           </div>

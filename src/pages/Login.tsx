@@ -1,8 +1,9 @@
 import { FormEvent, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Link, Navigate, useNavigate } from "react-router";
 import BaseButton from "../components/base/BaseButton";
-import BaseInput from "../components/base/BaseInput";
+import TextFieldV2 from "../components/fields/TextFieldV2";
+import PasswordFieldV2 from "../components/fields/PasswordFieldV2";
 import { login } from "../services/auth/auth.api";
 import { getAccessToken, setTokens } from "../utility/auth/tokenStorage";
 import { setUserInfo } from "../features/user/userSlice";
@@ -58,20 +59,18 @@ function Login() {
         <h1 className="font-semibold text-xl">Your Welcome!</h1>
 
         <form onSubmit={formSubmit} className="pt-4 mt-5 flex flex-col gap-y-7">
-          <BaseInput
+          <TextFieldV2
             label="Email"
             name="email"
-            className="w-full flex items-center gap-x-3"
             type="email"
+            className="w-full"
             required
             autoFocus
           />
-
-          <BaseInput
+          <PasswordFieldV2
             label="Password"
             name="password"
-            className="w-full flex items-center gap-x-3"
-            type="password"
+            className="w-full"
             required
             minLength={8}
           />
