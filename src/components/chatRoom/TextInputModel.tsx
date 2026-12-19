@@ -1,5 +1,4 @@
 import { KeyboardEvent, useEffect, useState, lazy, Suspense, useRef, useCallback } from "react";
-import BaseInput from "../base/BaseInput";
 import BaseButton from "../base/BaseButton";
 import type { EmojiClickData } from "emoji-picker-react";
 import { useOutsideClick } from "../../features/hooks/useOutsideClick";
