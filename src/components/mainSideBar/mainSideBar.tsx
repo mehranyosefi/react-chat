@@ -13,6 +13,7 @@ import { useContacts } from "../../features/contact/useContacts";
 import { CreateContactContext } from "../contact/CreateContactContext";
 
 const OptionMenu = lazy(() => import("./OptionMenu"));
+const SettingsMenu = lazy(() => import("../settings/SettingsMenu"));
 
 function MainSideBar() {
   const navigate = useNavigate();
@@ -24,7 +25,11 @@ function MainSideBar() {
   const dispatch = useDispatch<AppDispatch>();
   const activeTabId = useSelector((state: RootState) => state.tab.activeTabId);
 
-  const isSubTab = activeTabId === "contacts" || activeTabId === "chatroom";
+  const isSubTab =
+    activeTabId === "contacts" ||
+    activeTabId === "chatroom" ||
+    activeTabId === "settings" ||
+    activeTabId === "account";
 
   const { conversations } = useConversations();
   const { contacts } = useContacts();
@@ -32,6 +37,7 @@ function MainSideBar() {
   useOutsideClick(optionMenuRef, () => setShowOptionMenu(false));
 
   function handleBackButton(): void {
+    setShowOptionMenu(false);
     dispatch(popTab());
 
     if (activeTabId === "chatroom") {
@@ -47,7 +53,7 @@ function MainSideBar() {
     <div className="relative h-full">
       <div className="relative">
         <div className="flex items-center p-3 gap-x-4">
-          {isSubTab ? (
+          {isSubTab && (
             <BaseButton
               emitOnClick={handleBackButton}
               className="size-10 flex items-center justify-center text-muted transition-colors duration-300 hover:bg-surface-secondary"
@@ -60,31 +66,71 @@ function MainSideBar() {
                 <use href="/img/icons.svg#arrow-back"></use>
               </svg>
             </BaseButton>
-          ) : (
-            <div ref={optionMenuRef}>
-              <svg
-                onClick={() => setShowOptionMenu(!showOptionMenu)}
-                className="size-10 cursor-pointer text-muted transition-colors duration-300 hover:text-text"
-              >
-                <use className="size-10" href="/img/icons.svg#menu"></use>
-              </svg>
-
-              {showOptionMenu && (
-                <Suspense fallback={null}>
-                  <OptionMenu />
-                </Suspense>
-              )}
-            </div>
           )}
 
-          {activeTabId !== "chatroom" && (
-            <div className="flex items-center w-[calc(100%-56px)] bg-surface-secondary rounded-3xl">
+          {activeTabId === "settings" ? (
+            <>
+              <h2 className="flex-1 text-lg font-semibold text-text">Settings</h2>
+
+              <BaseButton
+                emitOnClick={() => dispatch(pushTab("account"))}
+                variant="none"
+                className="text-main font-medium"
+              >
+                Edit
+              </BaseButton>
+
+              <div ref={optionMenuRef} className="relative">
+                <svg
+                  onClick={() => setShowOptionMenu(!showOptionMenu)}
+                  className="size-8 cursor-pointer text-muted transition-colors duration-300 hover:text-text"
+                >
+                  <use href="/img/icons.svg#menu"></use>
+                </svg>
+
+                {showOptionMenu && (
+                  <Suspense fallback={null}>
+                    <SettingsMenu />
+                  </Suspense>
+                )}
+              </div>
+            </>
+          ) : activeTabId === "account" ? (
+            <h2 className="flex-1 text-lg font-semibold text-text">Account</h2>
+          ) : !isSubTab ? (
+            <>
+              <div ref={optionMenuRef} className="relative">
+                <svg
+                  onClick={() => setShowOptionMenu(!showOptionMenu)}
+                  className="size-10 cursor-pointer text-muted transition-colors duration-300 hover:text-text"
+                >
+                  <use className="size-10" href="/img/icons.svg#menu"></use>
+                </svg>
+
+                {showOptionMenu && (
+                  <Suspense fallback={null}>
+                    <OptionMenu />
+                  </Suspense>
+                )}
+              </div>
+
+              {activeTabId !== "chatroom" && (
+                <div className="flex items-center w-[calc(100%-56px)] bg-surface-secondary rounded-3xl">
+                  <svg className="size-7 ml-3">
+                    <use className="size-7" href="/img/icons.svg#search-rounded"></use>
+                  </svg>
+                  <input type="text" className="py-3 px-3 outline-none grow" placeholder="Search" />
+                </div>
+              )}
+            </>
+          ) : activeTabId === "contacts" ? (
+            <div className="flex flex-1 items-center bg-surface-secondary rounded-3xl">
               <svg className="size-7 ml-3">
-                <use className="size-7" href="/img/icons.svg#search-rounded"></use>
+                <use href="/img/icons.svg#search-rounded"></use>
               </svg>
               <input type="text" className="py-3 px-3 outline-none grow" placeholder="Search" />
             </div>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -95,8 +141,8 @@ function MainSideBar() {
       </div>
 
       {activeTabId !== "chatroom" &&
-        ((activeTabId === "conversations" && conversations.length != 0) ||
-          (activeTabId === "contacts" && contacts.length != 0)) && (
+        ((activeTabId === "conversations" && conversations.length !== 0) ||
+          (activeTabId === "contacts" && contacts.length !== 0)) && (
           <BaseButton
             className="btn__action absolute right-5 bottom-5 flex items-center justify-center shadow"
             paddingX="0"

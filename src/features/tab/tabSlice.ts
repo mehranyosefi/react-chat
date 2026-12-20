@@ -19,6 +19,14 @@ const initialState: TabState = {
       component: "ContactList",
     },
     {
+      id: "settings",
+      component: "Settings",
+    },
+    {
+      id: "account",
+      component: "Account",
+    },
+    {
       id: "chatroom",
       component: "ChatRoom",
     },

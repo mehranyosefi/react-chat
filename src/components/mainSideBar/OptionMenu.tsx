@@ -1,14 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../store";
-import type { ApiError } from "../../features/api/apiClient.type";
-import { logout } from "../../features/auth/authSlice";
+import { pushTab } from "../../features/tab/tabSlice";
 import BaseButton from "../base/BaseButton";
 import BaseSwitchInputV2 from "../base/inputs/BaseSwitchInputV2";
 
 function OptionMenu() {
-  const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
@@ -22,18 +19,8 @@ function OptionMenu() {
     document.documentElement.classList.toggle("dark", checked);
   }
 
-  function handleLogOut() {
-    try {
-      // TODO: handle logout service
-      dispatch(logout());
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("refresh_token");
-
-      navigate("/login");
-    } catch (error) {
-      const apiError = error as ApiError;
-      console.error(apiError.message);
-    }
+  function handleSettings() {
+    dispatch(pushTab("settings"));
   }
 
   return (
@@ -58,12 +45,12 @@ function OptionMenu() {
 
         <li>
           <BaseButton
-            emitOnClick={handleLogOut}
+            emitOnClick={handleSettings}
             variant="none"
             paddingX="px-3"
             className="w-full text-left text-text hover:bg-surface-secondary"
           >
-            Log out
+            Settings
           </BaseButton>
         </li>
       </ul>
