@@ -25,10 +25,7 @@ function AppLayout() {
         setUserInfo({
           id: data.id,
           email: data.email,
-          session: {
-            access_token: localStorage.getItem("access_token"),
-            refresh_token: localStorage.getItem("refresh_token"),
-          },
+          name: data.name,
         })
       );
     }
